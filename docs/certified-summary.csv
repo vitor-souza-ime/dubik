@@ -1,0 +1,7 @@
+method,mean_certified_progress_pct,median_time_ms,observed_violating_scenarios
+box_cert,55.10043036194382,3.641,0
+uniform_cert,64.42315119854823,3.965,0
+global_cert,74.67395170495487,3.944,0
+full_partition,78.29426900186626,47.7405,0
+selective_partition,78.24017275655856,27.5195,0
+DUBIK,78.24017275658931,25.0875,0

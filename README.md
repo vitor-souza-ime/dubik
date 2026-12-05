@@ -19,14 +19,14 @@ Research artifact for **Directional Uncertainty-Bounded Inverse Kinematics (DUBI
 
 Given a nominal joint configuration $q$, an uncertain configuration $q+e$, with $|e_j|\leq\delta_j$, and a desired translational velocity expressed in a fixed task basis, DUBIK seeks a **single** joint-velocity command $u$ that satisfies directional velocity constraints throughout the continuous uncertainty box. It maximizes certified progress while penalizing joint-rate magnitude.
 
-For each signed task component, the robust requirement is
+Let $D$ be the fixed orthogonal task-coordinate matrix, $w=Dv_d$ the nonzero desired velocity components, and $S=\\operatorname{diag}(\\operatorname{sign}(w))$. For each signed task component, the robust requirement is
 
 $$
-0\leq g_i\leq [S Q^\top J_v(q+e)u]_i\leq |w_i|+\tau,
+0\leq g_i\leq [S D J_v(q+e)u]_i\leq |w_i|+\tau,
 \qquad g_i\leq |w_i|,
 $$
 
-where $J_v$ is the translational Jacobian, $Q$ is the task basis, $w$ contains the desired velocity components, $S$ encodes their signs, $g$ represents guaranteed componentwise progress and $\tau$ is the overshoot tolerance. The constraint is required for every admissible perturbation.
+where $J_v$ is the translational Jacobian, $g$ represents guaranteed componentwise progress and $\tau$ is the overshoot tolerance. The constraint is required for every admissible perturbation, with $|u_j|\\leq\\bar u$. The maximized objective is $\\mathbf{1}^Tg-\\lambda\\lVert u\\rVert_1$. The certificate is coordinate-dependent and does not ensure strictly positive progress.
 
 ![DUBIK algorithm workflow](figures/workflow.svg)
 
@@ -43,6 +43,10 @@ The global, full-partition and selective-partition formulations are internal abl
 ## Benchmark
 
 The completed numerical benchmark uses five serial manipulators and evaluates generalization across robot models, singularity regimes, task directions and uncertainty radii.
+
+![Actual kinematic projections of the five benchmark manipulators](figures/manipulators.svg)
+
+The projected chains correspond to manifest indices 1 and 50 (low and intermediate minimum singular values) for each robot. The geometry is derived from the original MATLAB vector output; each panel is independently scaled.
 
 | Manipulator | Active revolute joints |
 | --- | ---: |
@@ -87,6 +91,8 @@ Across the 12,000 nonzero-uncertainty scenarios per method:
 | DUBIK | **78.24%** | **25.09 ms** | **0** |
 
 DUBIK improves mean certified progress by 3.57 percentage points relative to the global certificate and reduces median runtime by 47.45% relative to full partitioning. The difference in mean certified progress relative to full partitioning is 0.054 percentage points. Incremental generation preserves selective-partition progress within numerical tolerance; its median runtime is 8.84% lower. Classical nominal methods are substantially faster, but do not enforce the same robust directional constraints.
+
+The complete six-method aggregate behind the first chart is provided in [certified-summary.csv](docs/certified-summary.csv).
 
 ### Sensitivity to joint uncertainty
 
@@ -183,7 +189,7 @@ figures/               Documentation plots
 docs/                  Restoration and verification instructions
 ```
 
-The source and data paths above describe the intended organization; consult the actual repository tree for the uploaded filenames. The documentation graphs use aggregates from the completed full benchmark, not illustrative or synthetic outcomes.
+The source and data paths above describe the intended organization; consult the actual repository tree for the uploaded filenames. Complete reproduction requires the original MATLAB source and every result partition. The documentation graphs use aggregates from the completed full benchmark, not illustrative or synthetic outcomes.
 
 ## Scope and limitations
 
@@ -203,10 +209,10 @@ The following links cover the methodological foundations and related work; they 
 3. BUSS, S. R.; KIM, J.-S. Selectively damped least squares for inverse kinematics. *Journal of Graphics Tools*, 2005. [DOI](https://doi.org/10.1080/2151237X.2005.10129202).
 4. HAVILAND, J.; CORKE, P. Manipulator differential kinematics: Part I — Kinematics, velocity, and applications. *IEEE Robotics & Automation Magazine*. [DOI](https://doi.org/10.1109/MRA.2023.3270228).
 5. HAVILAND, J.; CORKE, P. Manipulator differential kinematics: Part II — Acceleration and advanced applications. *IEEE Robotics & Automation Magazine*. [DOI](https://doi.org/10.1109/MRA.2023.3270221).
-6. *Computing robust inverse kinematics under uncertainty*. 2019. [arXiv:1910.10852](https://arxiv.org/abs/1910.10852).
-7. *Efficient set-based approaches for the reliable computation of robot capabilities*. 2021. [arXiv:2104.00279](https://arxiv.org/abs/2104.00279).
-8. *Provably feasible semi-infinite program under collision constraints via subdivision*. *IEEE Transactions on Robotics*, 2024. [DOI](https://doi.org/10.1109/TRO.2024.3391649).
-9. *J-PARSE: Jacobian-based projection algorithm for resolving singularities effectively in inverse kinematic control of serial manipulators*. [arXiv:2505.00306](https://arxiv.org/abs/2505.00306).
+6. SINHA, A.; CHAKRABORTY, N. Computing robust inverse kinematics under uncertainty. 2019. [arXiv:1910.10852](https://arxiv.org/abs/1910.10852).
+7. PICKARD, J.; PADOIS, V.; HLADÍK, M.; DANEY, D. Efficient set-based approaches for the reliable computation of robot capabilities. 2021. [arXiv:2104.00279](https://arxiv.org/abs/2104.00279).
+8. ZHANG, D.; LIANG, C.; GAO, X.; WU, K.; PAN, Z. Provably feasible semi-infinite program under collision constraints via subdivision. *IEEE Transactions on Robotics*, 2024. [DOI](https://doi.org/10.1109/TRO.2024.3391649).
+9. GUPTASARMA, S.; STRONG, M.; ZHEN, H.; KENNEDY III, M. J-PARSE: Jacobian-based projection algorithm for resolving singularities effectively in inverse kinematic control of serial manipulators. [arXiv:2505.00306](https://arxiv.org/abs/2505.00306).
 
 ## Citation
 

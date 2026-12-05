@@ -100,6 +100,23 @@ The complete six-method aggregate behind the first chart is provided in [certifi
 
 As the uncertainty radius increases, guaranteed progress decreases and the adaptive optimization generally becomes more expensive. DUBIK passed the numerical certificate checks in all 15,000 instantaneous scenarios; no directional violations above the stated threshold were observed for its 12,000 uncertain scenarios or the 200 adversarial cases.
 
+### Sampled directional violation magnitude
+
+For each uncertain scenario, the magnitude is the maximum nonnegative directional violation over the common sampled perturbations, expressed in mm/s. The conditional mean is computed only over scenarios with violations above the numerical threshold of 10^-7 m/s. A dash indicates no such scenarios.
+
+| Method | Violating scenarios / 12,000 | Conditional mean (mm/s) | Maximum (mm/s) |
+| --- | ---: | ---: | ---: |
+| Pseudoinverse | 8,386 | 7.610 | 110.443 |
+| DLS | 8,340 | 7.242 | 109.282 |
+| Adaptive DLS | 8,498 | 6.691 | 43.880 |
+| SDLS | 8,522 | 7.332 | 52.861 |
+| J-PARSE | 8,622 | 7.126 | 67.639 |
+| Nominal LP | 10,512 | 8.926 | 170.554 |
+| Vertex LP | 5 | 0.038 | 0.079 |
+| DUBIK | 0 | — | 0.000 |
+
+Vertex LP has few and small observed violations; the sampled evaluation does not establish continuous feasibility. DUBIK's theoretical certificate is conditional on the model and exact arithmetic. See [complete magnitude aggregates](analysis/violation_magnitude.csv), including the unconditional mean and affine/certified ablations.
+
 ### Tracking accuracy versus directional compliance
 
 ![Tracking error and violating steps in trajectory experiments](figures/trajectory_tradeoff.svg)
@@ -110,12 +127,12 @@ As the uncertainty radius increases, guaranteed progress decreases and the adapt
 | SDLS | 6.82 mm | 886 |
 | J-PARSE | 6.84 mm | 1,060 |
 | Global certificate | 12.68 mm | 0 |
-| Full partition | 11.59 mm | 0 |
-| Selective partition | 11.58 mm | 0 |
+| Full partition | 11.58 mm | 0 |
+| Selective partition | 11.57 mm | 0 |
 | Vertex LP | 21.89 mm | 0 |
-| DUBIK | **11.58 mm** | **0** |
+| DUBIK | **11.57 mm** | **0** |
 
-These results demonstrate a trade-off, not universal superiority: DUBIK sacrifices some nominal tracking accuracy to enforce the directional constraints under the specified uncertainty model.
+These results demonstrate a trade-off, not universal superiority: DUBIK sacrifices some nominal tracking accuracy to enforce the directional constraints under the specified uncertainty model. Vertex LP maximizes pure directional progress without explicit joint-rate regularization, so its higher trajectory RMSE cannot be attributed exclusively to the vertex-based uncertainty approximation.
 
 ### Statistical evaluation
 
@@ -194,6 +211,7 @@ analysis/
   analyze.py
   instant_summary.csv
   trajectory_summary.csv
+  violation_magnitude.csv
   paired.csv
   input_archive.sha256
   source.sha256

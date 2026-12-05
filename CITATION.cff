@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research software or numerical benchmark, please cite the exact repository revision used."
+title: "DUBIK: Certified directional inverse kinematics via adaptive uncertainty partitioning and incremental constraint generation"
+type: software
+authors:
+  - family-names: Souza
+    given-names: Vitor Amadeu
+    orcid: "https://orcid.org/0009-0002-1857-6799"
+    affiliation: "University Center of Volta Redonda (UniFOA), Brazil"
+repository-code: "https://github.com/vitor-souza-ime/dubik"
+url: "https://github.com/vitor-souza-ime/dubik"
+keywords:
+  - differential inverse kinematics
+  - robust optimization
+  - serial manipulators
+  - Jacobian uncertainty
+  - constraint generation

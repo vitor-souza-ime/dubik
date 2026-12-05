@@ -160,38 +160,48 @@ Robot IDs follow the order in the benchmark table. A single-robot run is not the
 
 ### Partitioned results and integrity
 
-The benchmark results are intended for partitioned distribution. To reproduce the full study, first ensure that the original MATLAB source and every result partition have been uploaded and are available at the same repository revision. The exact reconstruction procedure depends on whether the parts are byte chunks, a multi-volume archive, or independently compressed ZIP files. Do not concatenate independent ZIP archives.
+The complete benchmark is distributed as 14 RAR volumes, from [part001](DUBIK_full_auto.part001.rar) to [part014](DUBIK_full_auto.part014.rar), in the repository root. Download all volumes, place them in one directory and extract starting with part001 using WinRAR or 7-Zip. Do not concatenate the volumes.
 
-See [archive restoration and validation](docs/archive-integrity.md) for the original SHA-256, expected file groups, and integrity checks. The part filenames must be taken from the actual uploaded files, not inferred from an example.
+See [archive restoration and validation](docs/archive-integrity.md) for the complete volume manifest, original SHA-256, extraction instructions and expected record counts.
 
 ### Offline analysis
 
-The original analysis program, `analyze.py`, consumes a complete ZIP with the benchmark CSVs at the archive root. In the recommended layout, run:
+Install dependencies and run the published [analysis script](analysis/analyze.py) on the restored benchmark ZIP:
 
 ```bash
-python -m pip install numpy pandas scipy matplotlib
+python -m pip install -r requirements.txt
 python analysis/analyze.py /path/to/DUBIK_full_auto.zip
 ```
 
-The SHA-256 of the original benchmark source is `901863872a675b4f358c0364ae439fdd9a4730912e59b36834301c98145477d6` (identical to the source snapshot inside the original raw ZIP).
+The script consumes the complete ZIP with CSV files at its root, regenerates aggregate statistics and vector figures, and checks record counts, duplicate keys, solver flags and certificates. No MATLAB rerun is required for this step.
 
-The original analysis script expects `analysis/` and `figures/` directories and writes aggregate CSVs, paired statistics and vector plots. If the script is stored elsewhere, preserve its intended relative directory layout. No rerun of MATLAB is required to analyze existing raw results.
+Published aggregate files: [instantaneous comparisons](analysis/instant_summary.csv), [trajectory results](analysis/trajectory_summary.csv) and [paired statistical tests](analysis/paired.csv).
+
+The SHA-256 of the original benchmark source is `901863872a675b4f358c0364ae439fdd9a4730912e59b36834301c98145477d6`. The source snapshot in the original ZIP is identical to the published MATLAB benchmark file.
 
 ### Artifact organization
-
-The recommended layout for the code and partitioned data is:
 
 ```text
 README.md
 CITATION.cff
-code/                  MATLAB benchmark and figure generation
-analysis/              Offline analysis and statistical summaries
-data/                  Complete set of partitioned benchmark results
-figures/               Documentation plots
-docs/                  Restoration and verification instructions
+run_dubik_benchmark.m
+gerar_manipuladores.m
+DUBIK_full_auto.part001.rar
+...
+DUBIK_full_auto.part014.rar
+requirements.txt
+analysis/
+  analyze.py
+  instant_summary.csv
+  trajectory_summary.csv
+  paired.csv
+  input_archive.sha256
+  source.sha256
+figures/
+docs/
 ```
 
-The source and data paths above describe the intended organization; consult the actual repository tree for the uploaded filenames. Complete reproduction requires the original MATLAB source and every result partition. The documentation graphs use aggregates from the completed full benchmark, not illustrative or synthetic outcomes.
+The documentation graphs use aggregates from the completed benchmark, not illustrative or synthetic outcomes.
 
 ## Scope and limitations
 

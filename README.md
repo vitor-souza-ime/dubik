@@ -19,14 +19,14 @@ Research artifact for **Directional Uncertainty-Bounded Inverse Kinematics (DUBI
 
 Given a nominal joint configuration $q$, an uncertain configuration $q+e$, with $|e_j|\leq\delta_j$, and a desired translational velocity expressed in a fixed task basis, DUBIK seeks a **single** joint-velocity command $u$ that satisfies directional velocity constraints throughout the continuous uncertainty box. It maximizes certified progress while penalizing joint-rate magnitude.
 
-Let $D$ be the fixed orthogonal task-coordinate matrix, $w=Dv_d$ the nonzero desired velocity components, and $S=\\operatorname{diag}(\\operatorname{sign}(w))$. For each signed task component, the robust requirement is
+Let $D$ be the fixed orthogonal task-coordinate matrix, $w=Dv_d$ the nonzero desired velocity components, and $S=\operatorname{diag}(\operatorname{sign}(w))$. For each signed task component, the robust requirement is
 
 $$
 0\leq g_i\leq [S D J_v(q+e)u]_i\leq |w_i|+\tau,
 \qquad g_i\leq |w_i|,
 $$
 
-where $J_v$ is the translational Jacobian, $g$ represents guaranteed componentwise progress and $\tau$ is the overshoot tolerance. The constraint is required for every admissible perturbation, with $|u_j|\\leq\\bar u$. The maximized objective is $\\mathbf{1}^Tg-\\lambda\\lVert u\\rVert_1$. The certificate is coordinate-dependent and does not ensure strictly positive progress.
+where $J_v$ is the translational Jacobian, $g$ represents guaranteed componentwise progress and $\tau$ is the overshoot tolerance. The constraint is required for every admissible perturbation, with $|u_j|\leq\bar u$. The maximized objective is $\mathbf{1}^Tg-\lambda\lVert u\rVert_1$. The certificate is coordinate-dependent and does not ensure strictly positive progress.
 
 ![DUBIK algorithm workflow](figures/workflow.svg)
 
@@ -160,7 +160,7 @@ Robot IDs follow the order in the benchmark table. A single-robot run is not the
 
 ### Partitioned results and integrity
 
-The benchmark results were partitioned for distribution. Obtain all parts from the repository before reconstructing or extracting the dataset. The exact reconstruction procedure depends on whether the parts are byte chunks, a multi-volume archive, or independently compressed ZIP files. Do not concatenate independent ZIP archives.
+The benchmark results are intended for partitioned distribution. To reproduce the full study, first ensure that the original MATLAB source and every result partition have been uploaded and are available at the same repository revision. The exact reconstruction procedure depends on whether the parts are byte chunks, a multi-volume archive, or independently compressed ZIP files. Do not concatenate independent ZIP archives.
 
 See [archive restoration and validation](docs/archive-integrity.md) for the original SHA-256, expected file groups, and integrity checks. The part filenames must be taken from the actual uploaded files, not inferred from an example.
 
@@ -172,6 +172,8 @@ The original analysis program, `analyze.py`, consumes a complete ZIP with the be
 python -m pip install numpy pandas scipy matplotlib
 python analysis/analyze.py /path/to/DUBIK_full_auto.zip
 ```
+
+The SHA-256 of the original benchmark source is `901863872a675b4f358c0364ae439fdd9a4730912e59b36834301c98145477d6` (identical to the source snapshot inside the original raw ZIP).
 
 The original analysis script expects `analysis/` and `figures/` directories and writes aggregate CSVs, paired statistics and vector plots. If the script is stored elsewhere, preserve its intended relative directory layout. No rerun of MATLAB is required to analyze existing raw results.
 

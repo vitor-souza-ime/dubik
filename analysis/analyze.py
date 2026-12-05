@@ -17,6 +17,11 @@ print('samples',C.samples.sum(),'attacks',len(A),A.evaluations.sum(),'max',A.max
 U=R[R.delta>0].copy(); U['gap']=U.oracle_upper-U.bound_progress; U['viol']=U.sample_violation>1e-7
 cols={'bound_progress':'mean','sample_progress':'mean','viol':'sum','median_ms':'median','stopped':'sum','gap':'mean','cert_pass':'sum'}
 summary=U.groupby('method').agg(cols); summary.to_csv(out/'instant_summary.csv'); print(summary.to_string())
+# Sampled directional violation magnitude; conditional mean excludes nonviolating cases.
+vm=U.groupby('method').agg(n_cases=('id','size'),violating_cases=('viol','sum'),mean_all_mm_s=('sample_violation',lambda x:1000*x.mean()),max_mm_s=('sample_violation',lambda x:1000*x.max()))
+vm['mean_violating_mm_s']=1000*U[U.viol].groupby('method').sample_violation.mean()
+vm=vm[['n_cases','violating_cases','mean_all_mm_s','mean_violating_mm_s','max_mm_s']]
+vm.to_csv(out/'violation_magnitude.csv'); print(vm.to_string())
 traj=S.groupby('method').agg({'rmse_m':'mean','final_error_m':'mean','violating_steps':'sum','certificate_failures':'sum','solver_failures':'sum','median_ms':'median','joint_limit_events':'sum'}); traj.to_csv(out/'trajectory_summary.csv'); print(traj.to_string())
 d=U[U.method=='DUBIK']; print('DUBIK all cert',R[R.method=='DUBIK'].cert_pass.sum(),'cut fallback',d.cut_fallbacks.sum(),'kernel',R.kernel_gap.count(),R.kernel_gap.max(),'max cert',d.bound_claim.max(),'zero oracle',((d.stopped==1)&(d.oracle_upper<=1e-8)).sum())
 print('by robot',d.groupby('robot').bound_progress.mean()); print('by delta',d.groupby('delta').agg({'bound_progress':'mean','median_ms':'median'})); print('by group',d.groupby('group').bound_progress.mean())
